@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Convite Digital</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9de2, #a855f7);
+    padding: 20px;
+    color: #fff;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .section {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+  }
+
+  .section:hover {
+    transform: translateY(-5px);
+  }
+
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1em;
+    background: rgba(255,255,255,0.8);
+    color: #333;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 1em;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  button {
+    background: linear-gradient(45deg, #ff9de2, #a855f7);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .preco {
+    text-align: center;
+    font-size: 1.8em;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  }
+
+  label {
+    font-weight: bold;
+  }
+
+  input[type="checkbox"] {
+    transform: scale(1.3);
+    margin-right: 10px;
+    cursor: pointer;
+  }
+
+  .color-picker {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    align-items: center;
+  }
+
+  .color-picker input[type="color"] {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+
+  .option-message {
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 Convites Digitais</h1>
+<p style="text-align:center;">Olá! 😃 Para criar seu convite digital perfeito, responda as perguntas abaixo.</p>
+
+<!-- Seção 0 -->
+<div class="section">
+  <h2>ℹ️ Informações iniciais</h2>
+  <label>Nome:</label>
+  <input type="text" id="nome" placeholder="Qual é o seu nome?">
+
+  <label>WhatsApp:</label>
+  <input type="tel" id="whatsapp" placeholder="Seu número de WhatsApp">
+</div>
+
+<!-- Seção 1 -->
+<div class="section">
+  <h2>📝 Tipo de convite</h2>
+  <label>Escolha o tipo de convite:</label>
+  <select id="tipoConvite" onchange="toggleOutroTipo()">
+    <option value="0">Selecione...</option>
+    <option value="15">PDF para imprimir 🖨️ → R$15</option>
+    <option value="10">Imagem estática (PNG/JPG) 🖼️ → R$10</option>
+    <option value="20">Imagens com animação ✨ → R$20</option>
+    <option value="25">Formulário de confirmação de presença ✅ → R$25</option>
+    <option value="30">Convite com link interativo 🔗 → R$30</option>
+    <option value="40">Link animado 🌟 → R$40</option>
+    <option value="35">Outro tipo ✨ → descreva abaixo</option>
+  </select>
+  <div id="outroTipoDiv" class="hidden">
+    <label>Descreva o outro tipo de convite:</label>
+    <input type="text" id="outroTipo">
+  </div>
+</div>
+
+<!-- Seção 2 -->
+<div class="section">
+  <h2>🎨 Modelo e estilo do convite</h2>
+
+  <label>Tema do convite:</label>
+  <input type="text" id="temaEvento" placeholder="Ex: aniversário, casamento...">
+  <input type="text" id="temaExtra" placeholder="Ex: Bob Esponja, Homem-Aranha...">
+
+  <label>Estilo visual:</label>
+  <input type="text" id="estiloVisual" placeholder="Minimalista, moderno, divertido...">
+
+  <label>Cores preferidas:</label>
+  <input type="text" id="coresTexto" placeholder="Descreva as cores...">
+  <div class="color-picker">
+    <input type="color" id="cor1">
+    <button type="button" onclick="copiarCor('cor1')">Copiar cor</button>
+  </div>
+
+  <label>Texto do convite:</label>
+  <textarea id="textoConvite" rows="3"></textarea>
+
+  <label>Imagens ou elementos extras:</label>
+  <select id="opcaoImagem" onchange="showImagemMessage()">
+    <option value="0">Selecione...</option>
+    <option value="1">Já tenho um logo</option>
+    <option value="2">Criar logotipo (+R$15)</option>
+    <option value="3">Personagem personalizado</option>
+  </select>
+  <div id="imagemMessage" class="option-message hidden"></div>
+</div>
+
+<!-- Seção 3 -->
+<div class="section">
+  <h2>📅 Prazo de entrega</h2>
+  <label>Deseja prazo urgente? (entrega em 2 dias → +10%)</label>
+  <div>
+    <input type="checkbox" id="prazoUrgente" onchange="calcularPreco()"> Sim ✅
+  </div>
+</div>
+
+<div class="preco">💰 Preço Total: R$<span id="preco">0</span></div>
+
+<div style="text-align:center; margin-top:20px;">
+  <button onclick="enviarWhatsApp()">Enviar pedido para WhatsApp</button>
+</div>
+
+<script>
+function toggleOutroTipo() {
+  const select = document.getElementById('tipoConvite');
+  const outroDiv = document.getElementById('outroTipoDiv');
+  outroDiv.classList.toggle('hidden', select.selectedIndex !== 7);
+  calcularPreco();
+}
+
+function showImagemMessage() {
+  const opcao = document.getElementById('opcaoImagem').value;
+  const msgDiv = document.getElementById('imagemMessage');
+  msgDiv.classList.remove('hidden');
+
+  if(opcao == 1) {
+    msgDiv.innerText = "Você já possui um logo. Envie as imagens pelo WhatsApp após enviar o pedido.";
+  } else if(opcao == 2) {
+    msgDiv.innerText = "Será criado um logotipo. Acréscimo de R$15 ao preço final.";
+  } else if(opcao == 3) {
+    msgDiv.innerHTML = "Personagem personalizado. Crie o seu em: <a href='https://kerolynchan.github.io/Personagem/' target='_blank' style='color:#fff;text-decoration:underline;'>Clique aqui</a>";
+  } else {
+    msgDiv.classList.add('hidden');
+  }
+  calcularPreco();
+}
+
+function copiarCor(corId) {
+  const corValor = document.getElementById(corId).value;
+  navigator.clipboard.writeText(corValor).then(() => {
+    alert(`Cor ${corValor} copiada para a área de transferência!`);
+  });
+}
+
+function calcularPreco() {
+  let total = 0;
+
+  const tipo = document.getElementById('tipoConvite');
+  const tipoValor = parseFloat(tipo.value);
+  if (!isNaN(tipoValor)) total += tipoValor;
+
+  const opcaoImagem = document.getElementById('opcaoImagem').value;
+  if(opcaoImagem == "2") total += 15;
+
+  const prazoUrgente = document.getElementById('prazoUrgente').checked;
+  if(prazoUrgente) total *= 1.1;
+
+  document.getElementById('preco').innerText = total.toFixed(2);
+}
+
+function enviarWhatsApp() {
+  const nome = document.getElementById('nome').value;
+  const whatsapp = document.getElementById('whatsapp').value;
+  const tipoConvite = document.getElementById('tipoConvite').selectedOptions[0].text;
+  const outroTipo = document.getElementById('outroTipo').value;
+  const temaEvento = document.getElementById('temaEvento').value;
+  const temaExtra = document.getElementById('temaExtra').value;
+  const estiloVisual = document.getElementById('estiloVisual').value;
+  const coresTexto = document.getElementById('coresTexto').value;
+  const cor1 = document.getElementById('cor1').value;
+  const textoConvite = document.getElementById('textoConvite').value;
+  const opcaoImagem = document.getElementById('opcaoImagem').selectedOptions[0].text;
+  const prazoUrgente = document.getElementById('prazoUrgente').checked ? "Sim" : "Não";
+  const preco = document.getElementById('preco').innerText;
+
+  let mensagem = `🎉 Pedido de Convite Digital\n\nNome: ${nome}\nWhatsApp: ${whatsapp}\nTipo de Convite: ${tipoConvite}${tipoConvite.includes('Outro') ? ' - ' + outroTipo : ''}\nTema: ${temaEvento} / ${temaExtra}\nEstilo: ${estiloVisual}\nCores: ${coresTexto}, Paleta: ${cor1}\nTexto do convite: ${textoConvite}\nImagens/Extras: ${opcaoImagem}\nPrazo Urgente: ${prazoUrgente}\n💰 Total: R$${preco}`;
+
+  const url = `https://wa.me/5521978046832?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
